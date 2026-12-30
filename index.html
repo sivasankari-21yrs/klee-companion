@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>KLEE Companion</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">K</div><div><strong>KLEE Companion</strong><small>Your personal law entrance workspace</small></div></div>
+    <span class="offline-pill"><i></i> Offline-ready</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR PREPARATION, ONE STEP AT A TIME</p>
+      <h1>Build your path<br><em>to law school.</em></h1>
+      <p class="hero-copy">Learn a little, practise consistently, and use your mistakes to decide what to revise next.</p>
+      <div class="hero-stats">
+        <div><b id="doneCount">0</b><span>questions answered</span></div>
+        <div><b id="accuracy">—</b><span>accuracy</span></div>
+        <div><b id="streak">0</b><span>study sessions</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="home">Overview</button>
+      <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="practice">Practice</button>
+      <button class="tab" data-tab="progress">Progress</button>
+    </nav>
+
+    <section id="home" class="panel active">
+      <div class="section-heading"><div><p class="eyebrow">TODAY'S PLAN</p><h2>Keep it manageable.</h2></div><span class="date-chip" id="today"></span></div>
+      <div class="task-card">
+        <div class="task-icon">01</div><div><b>Choose one topic</b><p>Read a short lesson in the Learn section.</p></div>
+      </div>
+      <div class="task-card">
+        <div class="task-icon">02</div><div><b>Answer a few questions</b><p>Try a practice set and read every explanation.</p></div>
+      </div>
+      <div class="task-card">
+        <div class="task-icon">03</div><div><b>Review one mistake</b><p>Use Progress to find what needs another look.</p></div>
+      </div>
+      <div class="section-heading compact"><div><p class="eyebrow">YOUR SUBJECTS</p><h2>Four preparation areas</h2></div></div>
+      <div id="subjectCards" class="subject-grid"></div>
+      <div class="notice"><b>About this starter version</b><p>The lessons and questions are sample practice content, not an official KLEE question bank. We'll replace and expand them using the applicable CEE Kerala prospectus and reliable study sources.</p></div>
+    </section>
+
+    <section id="learn" class="panel">
+      <p class="eyebrow">LEARNING LIBRARY</p><h2>Pick a subject.</h2>
+      <p class="muted">Short notes are stored on this device after the app has been installed and opened once online.</p>
+      <div id="lessonList" class="lesson-list"></div>
+      <article id="lessonView" class="lesson-view hidden"></article>
+    </section>
+
+    <section id="practice" class="panel">
+      <p class="eyebrow">QUICK PRACTICE</p><h2>Test your understanding.</h2>
+      <div class="practice-controls">
+        <label for="subjectSelect">Subject</label>
+        <select id="subjectSelect"></select>
+        <button class="primary" id="startQuiz">Start 5-question practice</button>
+      </div>
+      <div id="quizArea" class="quiz-area"><div class="empty-state"><span>✦</span><b>Your practice set is waiting.</b><p>Choose a subject and start when you're ready.</p></div></div>
+    </section>
+
+    <section id="progress" class="panel">
+      <p class="eyebrow">YOUR LEARNING RECORD</p><h2>Progress, not perfection.</h2>
+      <div class="progress-summary">
+        <div><span>Answered</span><b id="pAnswered">0</b></div>
+        <div><span>Correct</span><b id="pCorrect">0</b></div>
+        <div><span>Accuracy</span><b id="pAccuracy">—</b></div>
+      </div>
+      <h3>By subject</h3><div id="subjectProgress"></div>
+      <div class="notice"><b>Keep your data safe</b><p>Your answers are saved in this browser on this device. Clearing browser data or uninstalling/resetting the app may erase your progress. This starter version does not sync between devices.</p></div>
+      <button class="secondary danger" id="resetProgress">Reset all progress</button>
+    </section>
+  </main>
+  <footer>Made for steady learning · KLEE Companion <span>v0.1</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
